@@ -1,0 +1,261 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* =====================
+   BODY (DIKUNCI SATU SAJA)
+===================== */
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8, #fff0f5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =====================
+   LOGIN
+===================== */
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 300px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+}
+
+button {
+  background: #ff69b4;
+  color: white;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff4fa1;
+}
+
+#error {
+  color: red;
+  margin-top: 10px;
+}
+
+/* =====================
+   LOADING KADO
+===================== */
+.loading {
+  display: none;
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.gift {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.box {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 80px;
+  background: #ff4d4d;
+}
+
+.box::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 18px;
+  height: 100%;
+  background: #ffbe76;
+  transform: translateX(-50%);
+}
+
+.lid {
+  position: absolute;
+  top: 10px;
+  width: 100%;
+  height: 26px;
+  background: #ff4d4d;
+  transform-origin: left bottom;
+  animation: liftLid 2s ease-in-out infinite;
+}
+
+.lid::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 18px;
+  height: 100%;
+  background: #ffbe76;
+  transform: translateX(-50%);
+}
+
+@keyframes liftLid {
+  0% { transform: rotate(0); }
+  40% { transform: translate(12px,-12px) rotate(8deg); }
+  60% { transform: translate(12px,-12px) rotate(8deg); }
+  100% { transform: rotate(0); }
+}
+
+.loading-text {
+  margin-top: 16px;
+  color: #ff4d4d;
+  font-size: 18px;
+}
+
+/* =====================
+   LAYAR KUE (FIX)
+===================== */
+.cake-screen {
+  display: none;            /* penting: tidak muncul di awal */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffe4ec, #fff0f7);
+  text-align: center;
+  gap: 12px;
+}
+
+
+/* =====================
+   KUE            
+===================== */
+.cake {
+  width: 180px;
+  height: 120px;
+  background: #ff4d6d;          /* merah kue */
+  border-radius: 12px 12px 20px 20px;
+  position: relative;
+  box-shadow: none;
+  margin-bottom: 10px;
+}
+
+
+.cake::before,
+.cake::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  width: calc(100% - 10px);
+  height: 10px;
+  background: #ffb6c1;
+  border-radius: 6px;
+}
+
+.cake::before { top: 38px; }
+.cake::after  { top: 65px; }
+
+
+/* =====================
+   LILIN
+===================== */
+.candle {
+  width: 10px;
+  height: 30px;
+  background: #ffd966;           /* kuning lilin */
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 3px;
+}
+
+.flame {
+  width: 12px;
+  height: 12px;
+  background: orange;
+  border-radius: 50%;
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: flame 0.5s infinite alternate;
+}
+
+.flame.off {
+  display: none;
+}
+
+@keyframes flame {
+  from { opacity: 1; transform: translateX(-50%) scale(1); }
+  to { opacity: .7; transform: translateX(-50%) scale(1.2); }
+}
+
+.cake-screen h2 {
+  margin-bottom: 34px;
+  color: #ff4d6d;
+}
+
+#countdown {
+  font-size: 32px;
+  font-weight: bold;
+  color: #ff4d6d;
+  margin-top: 10px;
+}
+
+#nextBtn {
+    display: none;
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+/* =====================
+   HALAMAN SURAT
+===================== */
+.letter-screen {
+  display: none;
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+  justify-content: center;
+  align-items: center;
+}
+
+.letter-box {
+  background: white;
+  padding: 25px;
+  width: 85%;
+  max-width: 420px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.letter-box h2 {
+  text-align: center;
+  color: #ff4d6d;
+  margin-bottom: 15px;
+}
+
+#letterText {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #444;
+  white-space: pre-line;
+}

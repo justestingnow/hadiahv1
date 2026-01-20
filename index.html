@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hadiah Kecil 💝</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- =====================
+         LAYAR PASSWORD
+    ====================== -->
+    <div class="container" id="login">
+        <h1>Hawloo cantikk</h1>
+        <p>Masukkan password dulu yhh</p>
+
+        <input type="password" id="password" placeholder="passwordnya sinii...">
+        <button onclick="cekPassword()">Masuk 🎁</button>
+
+        <p id="error"></p>
+    </div>
+
+    <!-- =====================
+         LAYAR LOADING KADO
+    ====================== -->
+    <div class="loading" id="loading">
+        <div class="gift">
+            <div class="lid"></div>
+            <div class="box"></div>
+        </div>
+        <p class="loading-text">waittt lagi disiapin hehe 😆</p>
+    </div>
+
+    <!-- =====================
+         LAYAR KUE & LILIN
+    ====================== -->
+    <div class="cake-screen" id="cakeScreen">
+        <h2>Make a wish dulu yhh ✨</h2>
+
+        <div class="cake">
+            <div class="candle">
+                <div class="flame" id="flame"></div>
+            </div>
+        </div>
+
+        <p id="countdown">3</p>
+        <button id="nextBtn" onclick="keSurat()">adaa lagi nich</button>
+    </div>
+
+    <!-- =====================
+         HALAMAN SURAT
+    ====================== -->
+    <div class="letter-screen" id="letterScreen">
+        <div class="letter-box">
+            <h2>Untuk cantiknya aku 💖</h2>
+            <p id="letterText"></p>
+        </div>
+    </div>
+
+    <!-- =====================
+         BACKGROUND MUSIC
+    ====================== -->
+    <audio id="bgMusic" src="happybirthday.mp3.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
